@@ -11,7 +11,7 @@ public class FrustumTarget : MonoBehaviour
 
     private Vector3[] localVertices;
     private MeshRenderer meshRenderer;
-    private bool hasBeenCheckedOnce = false;
+    private bool hasBeenCheckedOnce = false; //Para ver si se chequeo una vez
     private bool IsInsideFrustum;
 
     private void Start()
@@ -30,7 +30,7 @@ public class FrustumTarget : MonoBehaviour
         if (frustumCamera == null)
             return;
 
-        bool isAnyVertexInside = false;
+        bool isAnyVertexInside = false; //Hay algun vertice adentro
 
         foreach (Vector3 localVertex in localVertices)
         {

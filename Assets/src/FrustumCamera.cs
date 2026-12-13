@@ -7,7 +7,7 @@ using UnityEngine;
 public class FrustumCamera : MonoBehaviour
 {
     [Header("Datos del frustum")]
-    [Tooltip("Campo de visión HORIZONTAL en grados")]
+    [Tooltip("Campo de visión VERTICAL en grados")]
     [Range(10f, 170f)]
     [SerializeField] private float fieldOfViewDegrees = 60f; //Fov
 
@@ -68,6 +68,7 @@ public class FrustumCamera : MonoBehaviour
         //Resultado Igual a 0 -> El punto está sobre el plano.
         foreach (Plane plane in frustumPlanes)
         {
+            // N . P + D = 0
             float distance = Vector3.Dot(plane.normal, worldPoint) + plane.d;
 
             if (distance < 0f)
@@ -106,7 +107,7 @@ public class FrustumCamera : MonoBehaviour
                 rectangleCenter + upOffset - rightOffset, //Arriba izquierda
                 rectangleCenter + upOffset + rightOffset, //Arriba derecha
                 rectangleCenter - upOffset + rightOffset, //Abajo derecha
-                rectangleCenter - upOffset - rightOffset //Abajo izquierda
+                rectangleCenter - upOffset - rightOffset  //Abajo izquierda
         };
     }
 
